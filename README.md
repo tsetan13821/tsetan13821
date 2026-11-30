@@ -11,11 +11,11 @@
 
 ## About Me
 
-Computer Science Engineering student focused on backend development. I build with Java and Spring Boot, enjoy solving problems, and like designing services that keep working when things go wrong.
+Computer Science Engineering student focused on backend development. I build secure, well-tested services with Java and Spring Boot, enjoy solving problems, and like designing services that stay correct under concurrency and keep working when things go wrong.
 
 | | |
 |---|---|
-| **Focus** | Backend development, API design, system reliability |
+| **Focus** | Backend development, API design and security, concurrency, system reliability |
 | **Primary stack** | Java, Spring Boot, PostgreSQL, Redis |
 | **Practicing** | Data structures and algorithms on LeetCode |
 
@@ -25,12 +25,12 @@ Computer Science Engineering student focused on backend development. I build wit
 
 | Category | Technologies |
 |---|---|
-| **Languages** | Java, Python, SQL |
-| **Backend** | Spring Boot, Spring Data JPA, FastAPI |
-| **Databases & Caching** | PostgreSQL, Redis, SQLite |
+| **Languages** | Java, C++, Python, SQL |
+| **Backend** | Spring Boot, Spring Security (JWT), Spring Data JPA (Hibernate) |
+| **Databases & Caching** | PostgreSQL, Redis |
 | **Migrations & Build** | Flyway, Maven |
 | **DevOps & Deployment** | Docker, Docker Compose, GitHub Actions, Render |
-| **Testing** | JUnit, pytest |
+| **Testing** | JUnit 5, MockMvc, Testcontainers, Postman |
 
 ---
 
@@ -56,27 +56,7 @@ A production-style URL shortener that turns long URLs into short codes and redir
 
 ---
 
-### 2. Smart Exam Surveillance
-
-A real-time AI exam proctoring system that verifies student identity, tracks attention, detects devices and alerts proctors through a live web console.
-
-**Links:** [Source Code](https://github.com/tsetan13821/smart-exam-surveillance) | [Demo Video](https://youtu.be/xY6ZBRJxLh8)
-
-| Feature | Implementation |
-|---|---|
-| **Identity verification** | Face recognition with ArcFace embeddings against enrolled students |
-| **Anti-spoofing** | Blink-based liveness check to flag photos held up to the camera |
-| **Attention tracking** | Head pose and gaze estimation for up to four students |
-| **Device detection** | Detects phones, laptops and books, and assigns each to the nearest student |
-| **Live monitoring** | Annotated video stream, real-time alerts and evidence screenshots |
-| **Reports** | Per-session reports with attendance, breaks and incidents |
-| **Security** | Scrypt password hashing and hashed server-side session tokens |
-
-**Tech:** Python, FastAPI, SQLite, React, TypeScript, PyTorch, OpenCV, MediaPipe, Docker, GitHub Actions
-
----
-
-### 3. Ticket Booking
+### 2. Ticket Booking
 
 A REST backend for booking movie seats in which two people can never book the same seat, proven by a multi-threaded test.
 
@@ -92,6 +72,27 @@ A REST backend for booking movie seats in which two people can never book the sa
 | **Testing** | JUnit concurrency test (10 threads race for one seat, exactly one succeeds), end-to-end API tests on H2, and a Postman collection with live booking races |
 
 **Tech:** Java 21, Spring Boot, Spring Data JPA, PostgreSQL, H2, Lombok, Maven, Postman
+
+---
+
+### 3. ExSplit
+
+A secure REST backend for splitting group expenses: create groups, invite friends with single-use links, record who paid for what, and get the fewest payments needed to settle up.
+
+**Links:** [Source Code](https://github.com/tsetan13821/ExSplit)
+
+| Feature | Implementation |
+|---|---|
+| **Authentication** | Stateless JWT access tokens (15 min) with rotating refresh tokens; reusing an old refresh token revokes the whole token family |
+| **Authorization** | `@PreAuthorize` group-membership checks on every group route to prevent IDOR, covered by 55 parameterized tests |
+| **Account security** | Lockout after 5 failed logins, identical errors and timing for unknown emails, and a password reset that never reveals whether an email exists |
+| **Debt simplification** | Greedy two-heap algorithm that settles a group in at most n − 1 payments in O(n log n) |
+| **Exact money** | Amounts stored as integer paise; equal and exact splits always add up to the total |
+| **Concurrency** | Atomic conditional `UPDATE`s for single-use invites and token rotation, and `FOR UPDATE SKIP LOCKED` for a recurring-expense job that is safe across instances |
+| **Testing** | 684 tests with JUnit 5, MockMvc and Testcontainers on real PostgreSQL, including multithreaded race tests |
+| **DevOps** | Flyway migrations, multi-stage non-root Docker image, GitHub Actions CI on every pull request |
+
+**Tech:** Java 21, Spring Boot, Spring Security, JJWT, Spring Data JPA, PostgreSQL, Flyway, Testcontainers, Docker, GitHub Actions
 
 ---
 
